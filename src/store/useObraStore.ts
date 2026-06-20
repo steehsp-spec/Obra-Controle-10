@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 
 export interface MembroEquipe {
   id: string;
+  empresaId: string;
   email: string;
   funcao: 'Administrador' | 'Colaborador';
   obrasLiberadas: string[]; // List of Obra IDs
@@ -24,6 +25,7 @@ export interface Empresa {
   nome: string;
   funcaoUsuario: string;
   plano: string;
+  isAtiva: boolean;
 }
 
 export interface Preferencias {
@@ -269,6 +271,7 @@ export const sincronizarApoioDaObra = (currentData: ApoioEtapa[] | undefined): A
 
 export interface Obra {
   id: string;
+  empresaId: string;
   nome: string;
   status: 'Planejamento' | 'Em andamento' | 'Pausada' | 'Concluída' | 'Arquivada';
   endereco: string;
@@ -324,6 +327,7 @@ interface ObraStore {
   initApoio: (obraId: string, etapas: ApoioEtapa[]) => void;
   resetarEtapaApoio: (obraId: string, etapaId: string) => void;
   calcularProgressoObra: (obraId: string) => number;
+  setEmpresaAtiva: (empresaId: string) => void;
   equipe: MembroEquipe[];
   adicionarMembro: (membro: MembroEquipe) => void;
   removerMembro: (membroId: string) => void;
@@ -341,6 +345,7 @@ export const useObraStore = create<ObraStore>()(
       obras: [
         {
           id: '1',
+          empresaId: '1',
           nome: 'Shopping Conjunto Nacional',
           status: 'Em andamento',
           endereco: 'Brasília - DF',
@@ -357,7 +362,10 @@ export const useObraStore = create<ObraStore>()(
       adicionarMembro: (membro) => set((state) => ({ equipe: [...state.equipe, membro] })),
       removerMembro: (membroId) => set((state) => ({ equipe: state.equipe.filter(m => m.id !== membroId) })),
       perfil: { nome: 'Stephanie Maciel', email: 'steeh.engenharia@gmail.com', telefone: '', nascimento: '', cpf: '' },
-      empresas: [{ id: '1', nome: 'Obra Controle LTDA', funcaoUsuario: 'Administrador', plano: 'Trial' }],
+      empresas: [{ id: '1', nome: 'A&R Engenharias', funcaoUsuario: 'Administrador', plano: 'Trial', isAtiva: true }],
+      setEmpresaAtiva: (empresaId) => set((state) => ({
+        empresas: state.empresas.map(e => ({ ...e, isAtiva: e.id === empresaId }))
+      })),
       preferencias: {
         alertasObra: true,
         alertasMinhasTarefas: true,

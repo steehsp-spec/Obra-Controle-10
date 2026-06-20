@@ -5,7 +5,9 @@ import { ArrowLeft } from 'lucide-react';
 
 export default function EnviarConvite() {
   const navigate = useNavigate();
-  const { obras, adicionarMembro } = useObraStore();
+  const { obras, adicionarMembro, empresas } = useObraStore();
+  const empresaAtiva = empresas.find(e => e.isAtiva);
+  const obrasAtivas = empresaAtiva ? obras.filter(o => o.empresaId === empresaAtiva.id) : [];
   
   const [email, setEmail] = useState('');
   const [funcao, setFuncao] = useState<'Administrador' | 'Colaborador' | ''>('');
@@ -16,14 +18,15 @@ export default function EnviarConvite() {
   };
 
   const handleSelectAll = (checked: boolean) => {
-    setObrasSelecionadas(checked ? obras.map(o => o.id) : []);
+    setObrasSelecionadas(checked ? obrasAtivas.map(o => o.id) : []);
   };
 
   const handleSubmit = () => {
-    if (!email || !funcao || obrasSelecionadas.length === 0) return;
+    if (!email || !funcao || obrasSelecionadas.length === 0 || !empresaAtiva) return;
     
     adicionarMembro({
       id: crypto.randomUUID(),
+      empresaId: empresaAtiva.id,
       email,
       funcao,
       obrasLiberadas: obrasSelecionadas,
@@ -66,7 +69,7 @@ export default function EnviarConvite() {
                 Selecionar todas
             </label>
             <div className="space-y-2">
-                {obras.map(obra => (
+                {obrasAtivas.map(obra => (
                     <label key={obra.id} className="flex items-center gap-2">
                         <input type="checkbox" checked={obrasSelecionadas.includes(obra.id)} onChange={() => handleSelectObra(obra.id)} />
                         {obra.nome}

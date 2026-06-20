@@ -5,7 +5,7 @@ import { ArrowLeft, Camera } from 'lucide-react';
 
 export default function Perfil() {
   const navigate = useNavigate();
-  const { perfil, updatePerfil } = useObraStore();
+  const { perfil, updatePerfil, empresas } = useObraStore();
   const [formData, setFormData] = useState(perfil);
   const [activeTab, setActiveTab] = useState<'Dados' | 'Empresas'>('Dados');
 
@@ -45,6 +45,18 @@ export default function Perfil() {
               <input type="date" value={formData.nascimento} onChange={e => setFormData({...formData, nascimento: e.target.value})} className="w-full p-3 border rounded-lg" />
               <input type="text" placeholder="CPF" value={formData.cpf} onChange={e => setFormData({...formData, cpf: e.target.value})} className="w-full p-3 border rounded-lg" />
               <button onClick={handleSave} className="w-full bg-blue-600 text-white p-4 rounded-xl font-bold">Salvar</button>
+          </div>
+      )}
+      
+      {activeTab === 'Empresas' && (
+          <div className="p-4 space-y-4">
+              {empresas.map(empresa => (
+                  <div key={empresa.id} className={`bg-white p-4 rounded-xl shadow-sm border ${empresa.isAtiva ? 'border-blue-500' : 'border-gray-100'}`}>
+                      <h3 className="font-bold text-sm">{empresa.nome}</h3>
+                      <p className="text-xs text-gray-500">{empresa.funcaoUsuario}</p>
+                      {empresa.isAtiva && <p className="text-xs text-blue-600 font-bold mt-1">Empresa ativa</p>}
+                  </div>
+              ))}
           </div>
       )}
     </div>

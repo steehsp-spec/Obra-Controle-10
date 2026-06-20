@@ -4,7 +4,7 @@ import { ArrowLeft, Plus } from 'lucide-react';
 
 export default function Empresas() {
   const navigate = useNavigate();
-  const { empresas } = useObraStore();
+  const { empresas, setEmpresaAtiva } = useObraStore();
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
@@ -15,10 +15,11 @@ export default function Empresas() {
 
       <div className="p-4 space-y-4">
         {empresas.map(empresa => (
-            <div key={empresa.id} className="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex justify-between items-center">
+            <div key={empresa.id} className={`bg-white p-4 rounded-xl shadow-sm border ${empresa.isAtiva ? 'border-blue-500' : 'border-gray-100'} flex justify-between items-center`} onClick={() => setEmpresaAtiva(empresa.id)}>
                 <div>
                   <h3 className="font-bold text-sm">{empresa.nome}</h3>
                   <p className="text-xs text-gray-500">{empresa.funcaoUsuario}</p>
+                  {empresa.isAtiva && <p className="text-xs text-blue-600 font-bold mt-1">Empresa ativa</p>}
                 </div>
                 <span className="text-xs bg-gray-100 p-2 rounded">{empresa.plano}</span>
             </div>
