@@ -1,20 +1,43 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Obra Controle
 
-# Run and deploy your AI Studio app
+Aplicativo de gestão de obras, tarefas, urgências, pendências e equipe.
 
-This contains everything you need to run your app locally.
+## Tecnologias utilizadas
 
-View your app in AI Studio: https://ai.studio/apps/c1d98f1b-8d45-4c4b-9840-9c9e3f7fa8fb
+- React 19
+- Vite
+- TypeScript
+- Tailwind CSS
+- Zustand (para gerenciamento de estado)
+- Lucide React (ícones)
+- Motion (animações)
 
-## Run Locally
+## Instalação
 
-**Prerequisites:**  Node.js
+1. Clone o repositório.
+2. `npm install`
+3. Crie um arquivo `.env` com base no `.env.example`.
+4. `npm run dev`
 
+## Comandos
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- `npm install`: Instala dependências.
+- `npm run dev`: Inicia servidor de desenvolvimento.
+- `npm run build`: Gera build de produção.
+
+## Estrutura principal
+
+- `/src/pages`: Telas do aplicativo.
+- `/src/components`: Componentes reutilizáveis.
+- `/src/store`:Gerenciamento de estado (Zustand).
+
+## Funcionalidades
+
+- Gestão de obras (Planejamento, Em andamento, etc.)
+- Gestão de tarefas e urgências
+- Gestão de equipe e convites
+- Perfil do usuário e empresas
+- Preferências de notificação
+- Configurações de armazenamento de chat
+
+## Versão: 0.1.0-alpha

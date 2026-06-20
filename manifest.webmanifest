@@ -1,0 +1,16 @@
+{
+  "name": "Obra Controle",
+  "short_name": "Obra Controle",
+  "description": "Gestão de obras, tarefas, urgências, pendências e equipe.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
