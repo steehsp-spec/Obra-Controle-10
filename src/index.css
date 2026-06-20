@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #16A34A; /* Header Green */
+  --color-action: #0046AD; /* Action Blue */
+  --color-action-light: #E0EFFF; /* Light Blue for active tab */
+  --color-inactive: #64748B; /* Inactive Tab Text */
+  --color-surface: #F8FAFC; /* Background */
+  --color-text-main: #1F2937; /* Dark Gray */
+  --color-text-secondary: #6B7280; /* Gray */
+  --color-status-active-bg: #FFF7ED;
+  --color-status-active-text: #F97316;
+  --color-status-active-border: #FFEDD5;
+  --color-status-done-bg: #F0FDF4;
+  --color-status-done-text: #16A34A;
+  --color-status-done-border: #DCFCE7;
+  --color-warning: #F97316;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-text-main font-sans;
+  }
+}

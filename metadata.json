@@ -1,0 +1,6 @@
+{
+  "name": "Obra Controle",
+  "description": "Aplicativo de gestão de obras para A&R Engenharias",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
